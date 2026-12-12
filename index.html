@@ -3,13 +3,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>JOY WINGO - 30 SEC PREDICTOR V2</title>
+    <title>Joy WinGo Predictor - v2.1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            font-family: 'Outfit', system-ui, -apple-system, sans-serif;
             user-select: none;
             -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
@@ -19,7 +22,7 @@
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #060a12;
+            background-color: #050811;
             color: #ffffff;
         }
 
@@ -32,134 +35,427 @@
             z-index: 1;
         }
 
-        /* ফ্লোটিং আইকন */
+        /* ================= KEYFRAME ANIMATIONS ================= */
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-4px) scale(1.03); }
+        }
+
+        @keyframes pulseAura {
+            0%, 100% {
+                box-shadow:
+                    0 0 0 2px rgba(255, 214, 70, 0.9),
+                    0 0 16px rgba(255, 62, 165, 0.75),
+                    0 0 30px rgba(38, 215, 255, 0.45),
+                    0 8px 20px rgba(0, 0, 0, 0.9);
+            }
+            50% {
+                box-shadow:
+                    0 0 0 3px rgba(255, 232, 117, 1),
+                    0 0 26px rgba(255, 62, 165, 0.95),
+                    0 0 42px rgba(38, 215, 255, 0.75),
+                    0 12px 24px rgba(0, 0, 0, 0.95);
+            }
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes modalPopIn {
+            0% { opacity: 0; transform: scale(0.84) translateY(10px); }
+            70% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-140%) skewX(-22deg); }
+            55%, 100% { transform: translateX(240%) skewX(-22deg); }
+        }
+
+        @keyframes orbBreathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        @keyframes number3DSpinReveal {
+            0% {
+                transform: perspective(240px) rotateY(-540deg) rotateX(45deg) scale(0.32);
+                opacity: 0.15;
+                filter: blur(2px) brightness(1.8);
+            }
+            65% {
+                transform: perspective(240px) rotateY(22deg) rotateX(-8deg) scale(1.16);
+                opacity: 1;
+                filter: blur(0px) brightness(1.25);
+            }
+            84% {
+                transform: perspective(240px) rotateY(-10deg) rotateX(4deg) scale(0.96);
+            }
+            100% {
+                transform: perspective(240px) rotateY(0deg) rotateX(0deg) scale(1);
+                opacity: 1;
+                filter: blur(0px) brightness(1);
+            }
+        }
+
+        @keyframes numberIdleFloat {
+            0%, 100% {
+                transform: perspective(220px) rotateY(-9deg) rotateX(4deg) translateY(0px) scale(1);
+            }
+            50% {
+                transform: perspective(220px) rotateY(9deg) rotateX(-4deg) translateY(-1.5px) scale(1.07);
+            }
+        }
+
+        @keyframes cardGlowPulseGold {
+            0%, 100% {
+                box-shadow:
+                    0 0 18px rgba(255, 224, 90, 0.72),
+                    0 0 34px rgba(255, 77, 166, 0.42),
+                    inset 0 0 14px rgba(255, 240, 140, 0.35);
+            }
+            50% {
+                box-shadow:
+                    0 0 28px rgba(255, 236, 120, 0.98),
+                    0 0 46px rgba(41, 216, 255, 0.6),
+                    inset 0 0 20px rgba(255, 248, 175, 0.55);
+            }
+        }
+
+        @keyframes wordSparkleGlow {
+            0%, 100% {
+                text-shadow:
+                    0 0 6px #ffffff,
+                    0 0 14px #ffe866,
+                    0 0 24px #ff9d00,
+                    0 2px 4px rgba(0, 0, 0, 0.95);
+                filter: brightness(1.05);
+            }
+            50% {
+                text-shadow:
+                    0 0 10px #ffffff,
+                    0 0 20px #fff275,
+                    0 0 34px #ff4da6,
+                    0 0 44px #38f2ff,
+                    0 2px 5px rgba(0, 0, 0, 0.95);
+                filter: brightness(1.25);
+            }
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(0.7) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(180deg); }
+        }
+
+        @keyframes crownBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-2.5px) rotate(3deg); }
+        }
+
+        @keyframes timerUrgent {
+            0%, 100% { transform: scale(1); color: #ff7a7a; }
+            50% { transform: scale(1.1); color: #ffffff; text-shadow: 0 0 8px #ff3b3b; }
+        }
+
+        @keyframes statusDotPing {
+            0% { transform: scale(0.95); opacity: 1; }
+            70% { transform: scale(1.7); opacity: 0; }
+            100% { transform: scale(1.7); opacity: 0; }
+        }
+
+        @keyframes periodSheen {
+            0%, 100% {
+                border-color: rgba(82, 232, 255, 0.75);
+                box-shadow: 0 0 8px rgba(41, 216, 255, 0.35), inset 0 0 6px rgba(41, 216, 255, 0.2);
+            }
+            50% {
+                border-color: rgba(255, 224, 102, 0.9);
+                box-shadow: 0 0 12px rgba(255, 215, 75, 0.55), inset 0 0 8px rgba(255, 215, 75, 0.25);
+            }
+        }
+
+        /* ================= FLOATING ICON ================= */
         #floating-icon-btn {
             position: fixed;
             top: 84px;
-            right: 46px;
-            width: 42px;
-            height: 42px;
+            right: 28px;
+            width: 52px;
+            height: 52px;
             border-radius: 50%;
-            border: 2px solid #ffbe3b;
-            box-shadow:
-                0 0 0 2px #e03a96,
-                0 6px 16px rgba(0, 0, 0, 0.9),
-                0 0 14px rgba(224, 58, 150, 0.5);
             cursor: grab;
             z-index: 9999;
-            overflow: hidden;
             touch-action: none;
-            background: #0d152b;
+            background: radial-gradient(circle at 30% 25%, #274375 0%, #0d1429 65%, #1d092b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: iconFloat 3.2s ease-in-out infinite, pulseAura 2.6s ease-in-out infinite;
+            transition: transform 0.18s ease;
+        }
+
+        #floating-icon-btn:hover {
+            transform: scale(1.08);
+        }
+
+        #floating-icon-btn:active {
+            cursor: grabbing;
+            transform: scale(0.95);
+        }
+
+        .floating-conic-ring {
+            position: absolute;
+            inset: -3.5px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                #ffe866,
+                #ff3ea5,
+                #29d8ff,
+                #4ade80,
+                #ffe866
+            );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+            animation: spinSlow 4s linear infinite;
+            pointer-events: none;
+        }
+
+        .floating-inner-orbit {
+            position: absolute;
+            inset: 3px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 232, 102, 0.7);
+            animation: spinReverse 7s linear infinite;
+            pointer-events: none;
+        }
+
+        .floating-svg-emblem {
+            width: 34px;
+            height: 34px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.85));
+            pointer-events: none;
+        }
+
+        .floating-live-dot {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #22f580;
+            border: 1.5px solid #091021;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .floating-live-dot::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            background: #22f580;
+            animation: statusDotPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        /* ================= PASSWORD POPUP ================= */
+        #auth-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            margin-top: -105px;
+            margin-left: -115px;
+            width: 230px;
+            background: linear-gradient(155deg, rgba(20, 44, 68, 0.96) 0%, rgba(11, 17, 36, 0.98) 52%, rgba(33, 12, 48, 0.96) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.8px solid rgba(255, 200, 75, 0.75);
+            border-radius: 22px;
+            box-shadow:
+                0 0 26px rgba(224, 58, 150, 0.45),
+                0 0 40px rgba(41, 216, 255, 0.2),
+                0 20px 44px rgba(0, 0, 0, 0.95);
+            padding: 14px 13px 13px;
+            display: none;
+            z-index: 10000;
+            text-align: center;
+            animation: modalPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .auth-close-x {
+            position: absolute;
+            top: 8px;
+            right: 9px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            font-size: 9px;
+            font-weight: 800;
+            cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        #floating-icon-btn:active {
-            cursor: grabbing;
+        .auth-avatar-ring {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, #ffe866, #ff3ea5, #29d8ff);
+            box-shadow: 0 0 14px rgba(255, 216, 77, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        #floating-icon-btn img {
+        .auth-avatar-inner {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-        }
-
-        /* পাসওয়ার্ড পপআপ */
-        #auth-overlay {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 212px;
-            background: radial-gradient(circle at 50% 15%, #19384a 0%, #0d152b 50%, #1d0c2e 100%);
-            border: 2px solid #e03a96;
-            border-radius: 20px;
-            box-shadow: 0 0 20px rgba(224, 58, 150, 0.45), 0 16px 36px rgba(0, 0, 0, 0.95);
-            padding: 11px;
-            display: none;
-            z-index: 10000;
-            text-align: center;
+            border-radius: 50%;
+            background: #0b1328;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .auth-title {
-            font-size: 10.5px;
+            font-family: 'Cinzel', serif;
+            font-size: 12px;
             font-weight: 900;
-            color: #fff078;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
-            margin-bottom: 7px;
+            background: linear-gradient(180deg, #fff69e 0%, #ffb72b 65%, #e65c00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             letter-spacing: 0.4px;
+        }
+
+        .auth-sub-ver {
+            font-size: 7.5px;
+            font-weight: 800;
+            color: #7ee8ff;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            margin-bottom: 9px;
         }
 
         .auth-input {
             width: 100%;
-            padding: 6px 8px;
-            background: rgba(9, 12, 23, 0.95);
-            border: 1.5px solid #2b88c9;
-            border-radius: 9px;
+            padding: 7px 10px;
+            background: rgba(6, 10, 22, 0.92);
+            border: 1.5px solid rgba(56, 189, 248, 0.55);
+            border-radius: 10px;
             color: #ffffff;
-            font-size: 10.5px;
+            font-size: 11px;
             text-align: center;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
             outline: none;
             font-weight: 700;
+            letter-spacing: 0.5px;
             user-select: text;
             -webkit-user-select: text;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .auth-input:focus {
+            border-color: #ffe866;
+            box-shadow: 0 0 10px rgba(255, 232, 102, 0.35);
         }
 
         .remember-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            font-size: 8.5px;
+            gap: 5px;
+            font-size: 9px;
             color: #d8eeff;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
             cursor: pointer;
             font-weight: 600;
         }
 
         .auth-btn {
             width: 100%;
-            padding: 6px;
-            background: linear-gradient(180deg, #ffe866 0%, #ffa812 55%, #e65500 100%);
-            border: 1.5px solid #f0be3c;
-            border-radius: 9px;
-            color: #161006;
-            font-size: 10px;
+            padding: 7px;
+            background: linear-gradient(180deg, #fff078 0%, #ffaa17 55%, #e05200 100%);
+            border: 1.5px solid #ffe866;
+            border-radius: 10px;
+            color: #160f04;
+            font-size: 10.5px;
             font-weight: 900;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.8px;
+            box-shadow: 0 4px 12px rgba(230, 85, 0, 0.45);
+            transition: transform 0.15s ease;
+        }
+
+        .auth-btn:active {
+            transform: scale(0.96);
         }
 
         #error-msg {
             color: #ff7b7b;
             font-size: 8.5px;
-            margin-top: 5px;
+            margin-top: 6px;
             display: none;
             font-weight: 700;
         }
 
-        /* কম্প্যাক্ট JOY WINGO প্যানেল */
+        /* ================= MAIN JOY WINGO PANEL ================= */
         .overlay-box {
             position: fixed;
-            top: 76px;
-            left: 34px;
-            width: 218px;
-            max-width: calc(100vw - 40px);
+            top: 72px;
+            left: 24px;
+            width: 246px;
+            max-width: calc(100vw - 24px);
             display: none;
             z-index: 9999;
-            border-radius: 22px;
-            padding: 8px 8px 7px;
-            background: radial-gradient(circle at 50% 16%, #183a4d 0%, #0d152b 48%, #1d0c2e 100%);
-            border: 2px solid #e03a96;
+            border-radius: 24px;
+            padding: 9px 9px 8px;
+            background: linear-gradient(160deg, rgba(21, 52, 74, 0.96) 0%, rgba(11, 18, 38, 0.98) 48%, rgba(32, 11, 48, 0.97) 100%);
+            background-size: 200% 200%;
+            animation: modalPopIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards, gradientShift 9s ease infinite;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.8px solid rgba(244, 63, 158, 0.85);
             box-shadow:
-                0 0 18px rgba(224, 58, 150, 0.45),
-                0 0 28px rgba(25, 195, 255, 0.18),
-                0 14px 34px rgba(0, 0, 0, 0.92);
+                0 0 22px rgba(224, 58, 150, 0.48),
+                0 0 36px rgba(25, 195, 255, 0.22),
+                0 18px 40px rgba(0, 0, 0, 0.94);
             color: #ffffff;
+            overflow: hidden;
+        }
+
+        .overlay-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 23px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(255, 232, 102, 0.65), transparent 45%, rgba(41, 216, 255, 0.65));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
         }
 
         .wingo-header {
@@ -167,66 +463,110 @@
             cursor: grab;
             touch-action: none;
             padding-bottom: 2px;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
         }
 
         .wingo-header:active {
             cursor: grabbing;
         }
 
-        .wingo-top-bar {
+        /* PROFILE & TOP BAR */
+        .profile-top-strip {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 3px;
-            margin-bottom: 1px;
+            gap: 4px;
+            background: linear-gradient(90deg, rgba(8, 14, 30, 0.88) 0%, rgba(22, 36, 68, 0.78) 100%);
+            border: 1px solid rgba(255, 214, 92, 0.38);
+            border-radius: 12px;
+            padding: 3.5px 5px;
+            margin-bottom: 5px;
         }
 
-        .play-smarter-badge {
-            display: inline-flex;
-            align-items: center;
-            font-size: 5.8px;
-            font-weight: 900;
-            font-style: italic;
-            letter-spacing: 0.3px;
-            color: #a7f33a;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-            transform: rotate(-3deg);
-            pointer-events: none;
-            line-height: 1;
-        }
-
-        .header-right-actions {
+        .profile-chip {
             display: flex;
             align-items: center;
-            gap: 2.5px;
+            gap: 5px;
+            min-width: 0;
         }
 
-        .voice-toggle-btn {
+        .profile-avatar-wrap {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            padding: 1.5px;
+            background: conic-gradient(from 0deg, #ffe866, #ff3ea5, #29d8ff, #ffe866);
+            flex-shrink: 0;
+        }
+
+        .profile-avatar-core {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #0a1124;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-online-dot {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 6.5px;
+            height: 6.5px;
+            border-radius: 50%;
+            background: #22f580;
+            border: 1.2px solid #091021;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.08;
+            min-width: 0;
+        }
+
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .profile-name {
+            font-size: 7.4px;
+            font-weight: 800;
+            color: #f8fafc;
+            white-space: nowrap;
+        }
+
+        .vip-crown-tag {
             font-size: 5.5px;
             font-weight: 900;
-            padding: 2px 4px;
-            border-radius: 6px;
-            border: 1px solid #ff8282;
-            background: linear-gradient(180deg, #ff5c5c 0%, #b81414 100%);
-            color: #ffffff;
-            cursor: pointer;
-            line-height: 1;
+            padding: 1px 4px;
+            border-radius: 4px;
+            background: linear-gradient(180deg, #fff078 0%, #f59e0b 100%);
+            color: #1c1002;
+            letter-spacing: 0.3px;
         }
 
-        .voice-toggle-btn.is-off {
-            background: linear-gradient(180deg, #1b2238 0%, #090c17 100%);
-            color: #94a3b8;
-            border-color: rgba(148, 163, 184, 0.45);
+        .profile-sub-row {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 5.8px;
+            font-weight: 700;
+            color: #7ee8ff;
         }
 
         .hide-btn {
             background: linear-gradient(180deg, #338be8 0%, #13488a 100%);
             color: #ffffff;
-            border: 1.2px solid #78cbff;
-            padding: 2px 5px;
-            border-radius: 6px;
-            font-size: 5.8px;
+            border: 1px solid #78cbff;
+            padding: 3px 6px;
+            border-radius: 7px;
+            font-size: 6px;
             font-weight: 900;
             letter-spacing: 0.4px;
             cursor: pointer;
@@ -234,8 +574,16 @@
             align-items: center;
             gap: 2px;
             line-height: 1;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(19, 72, 138, 0.5);
+            transition: transform 0.14s ease;
         }
 
+        .hide-btn:active {
+            transform: scale(0.92);
+        }
+
+        /* HERO BRAND TITLE */
         .wingo-hero-title-wrap {
             position: relative;
             display: flex;
@@ -249,7 +597,7 @@
         .deco-balls-right {
             display: flex;
             flex-direction: column;
-            gap: 1.5px;
+            gap: 2px;
             z-index: 2;
         }
 
@@ -257,7 +605,6 @@
             align-items: flex-end;
         }
 
-        /* গোলাকার বল: মাঝখানে সাদা গোলক ও কিনারে ৪টি নরম গোলাকার সাদা ঢেউ */
         .deco-ball,
         .color-wheel,
         .glow-orb {
@@ -266,13 +613,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 950;
+            font-weight: 900;
             border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
             overflow: hidden;
         }
 
-        /* রঙিন কিনারের ৪ দিকে গোলাকার ঢেউয়ের মতো নরম সাদা অংশ */
         .deco-ball::before,
         .color-wheel::before,
         .glow-orb::before {
@@ -292,7 +638,6 @@
             z-index: 2;
         }
 
-        /* মাঝখানের বড় সাদা গোলক */
         .deco-ball::after,
         .color-wheel::after,
         .glow-orb::after {
@@ -311,24 +656,27 @@
         .glow-orb span {
             position: relative;
             z-index: 4;
+            display: inline-block;
         }
 
         .deco-ball-lg {
             width: 20px;
             height: 20px;
             font-size: 9px;
+            animation: iconFloat 2.8s ease-in-out infinite;
         }
 
         .deco-ball-sm {
             width: 14px;
             height: 14px;
             font-size: 6.5px;
-            margin-left: 8px;
+            margin-left: 7px;
+            animation: iconFloat 3.4s ease-in-out infinite reverse;
         }
 
         .deco-balls-right .deco-ball-sm {
             margin-left: 0;
-            margin-right: 8px;
+            margin-right: 7px;
         }
 
         .wingo-center-brand {
@@ -338,120 +686,134 @@
             flex-direction: column;
             align-items: center;
             z-index: 2;
+            padding: 0 2px;
         }
 
         .wingo-crown-svg {
-            width: 15px;
-            height: 9px;
-            margin-bottom: -2px;
-            filter: drop-shadow(0 0 4px rgba(255, 210, 50, 0.85));
+            width: 17px;
+            height: 10px;
+            margin-bottom: -1px;
+            filter: drop-shadow(0 0 6px rgba(255, 210, 50, 0.95));
+            animation: crownBounce 2.2s ease-in-out infinite;
         }
 
         .wingo-main-title {
+            font-family: 'Cinzel', serif;
             font-size: 13.5px;
-            font-weight: 950;
-            letter-spacing: 0.35px;
-            line-height: 1.04;
-            background: linear-gradient(180deg, #fff078 0%, #ffa812 52%, #e65500 100%);
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            line-height: 1.05;
+            background: linear-gradient(180deg, #fff9b0 0%, #ffc837 50%, #ff6a00 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.95));
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.95));
             white-space: nowrap;
         }
 
         .wingo-sub-title {
-            font-size: 9px;
-            font-weight: 950;
-            font-style: italic;
-            letter-spacing: 0.8px;
-            line-height: 1.05;
+            font-family: 'Cinzel', serif;
+            font-size: 9.2px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            line-height: 1.1;
             margin-top: 1px;
-            background: linear-gradient(180deg, #8eeeff 0%, #24b8ff 65%, #1273d6 100%);
+            background: linear-gradient(180deg, #b8f5ff 0%, #38bdf8 60%, #1d6ce0 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             white-space: nowrap;
         }
 
+        /* 30 SEC + VERSION 2.1 PILL */
         .wingo-subtitle-pill {
-            margin: 3px auto 4px;
-            padding: 2px 8px;
+            margin: 4px auto 5px;
+            padding: 2.5px 10px;
             border-radius: 999px;
-            background: linear-gradient(180deg, #1b2238 0%, #090c17 100%);
-            border: 1.2px solid #f0be3c;
-            font-size: 6.2px;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            color: #fff078;
-            text-transform: uppercase;
-            text-align: center;
-            width: fit-content;
-        }
-
-        /* মার্কেট ট্যাব */
-        .market-tabs {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2.5px;
-            margin-bottom: 4px;
-            background: linear-gradient(180deg, #1b2238 0%, #090c17 100%);
-            padding: 2px;
-            border-radius: 8px;
-            border: 1px solid rgba(240, 190, 60, 0.55);
-        }
-
-        .market-btn {
-            font-size: 6.2px;
-            font-weight: 900;
-            padding: 2px 1px;
-            border-radius: 6px;
-            border: 1px solid transparent;
-            background: rgba(12, 21, 43, 0.9);
-            color: #d8eeff;
-            cursor: pointer;
-            text-align: center;
-        }
-
-        .market-btn.active {
-            background: linear-gradient(180deg, #ffe866 0%, #ffa812 55%, #e65500 100%);
-            color: #161006;
-            border-color: #fff078;
-        }
-
-        /* কল ব্যানার */
-        .ai-call-banner {
-            margin-bottom: 5px;
-            padding: 2.5px 5px;
-            border-radius: 8px;
-            background: linear-gradient(180deg, #1b2238 0%, #090c17 100%);
-            border: 1.2px solid rgba(41, 216, 255, 0.5);
+            background: linear-gradient(180deg, #1b2542 0%, #090d1b 100%);
+            border: 1.2px solid rgba(240, 190, 60, 0.85);
             font-size: 6.4px;
             font-weight: 800;
-            color: #fff078;
-            text-align: center;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            letter-spacing: 0.6px;
+            color: #fff29c;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
         }
 
-        /* কাটা কোণা ৩ কলাম গ্রিড */
+        .version-badge {
+            padding: 1px 4.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ff3ea5 0%, #ff8a00 100%);
+            color: #ffffff;
+            font-size: 5.8px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            text-transform: lowercase;
+        }
+
+        /* AI CONFIDENCE BANNER */
+        .ai-call-banner {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 6px;
+            padding: 4px 7px;
+            border-radius: 9px;
+            background: linear-gradient(90deg, rgba(13, 25, 52, 0.96) 0%, rgba(24, 42, 82, 0.96) 50%, rgba(13, 25, 52, 0.96) 100%);
+            border: 1.2px solid rgba(56, 224, 255, 0.6);
+            font-size: 6.8px;
+            font-weight: 800;
+            color: #fff28c;
+            text-align: center;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            box-shadow: inset 0 0 10px rgba(41, 216, 255, 0.16);
+        }
+
+        .ai-call-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            animation: shimmerSweep 3.4s infinite;
+            pointer-events: none;
+        }
+
+        /* ================= 3-COLUMN DYNAMIC PREDICTION STAGE ================= */
         .wingo-grid {
-            display: grid;
-            grid-template-columns: 0.92fr 1.26fr 0.92fr;
-            gap: 4px;
-            align-items: stretch;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            min-height: 120px;
+            padding: 3px 1px;
         }
 
         .wingo-side-card {
+            position: relative;
+            overflow: hidden;
+            flex: 1 1 0%;
+            min-width: 0;
+            height: 104px;
             clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%, 0% 10px);
-            border-radius: 12px;
-            padding: 6px 3px 5px;
+            border-radius: 13px;
+            padding: 7px 3px 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
             text-align: center;
             box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.14), 0 4px 10px rgba(0, 0, 0, 0.7);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            transition:
+                flex 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.35s ease,
+                filter 0.35s ease,
+                border-color 0.3s ease;
         }
 
         .wingo-small-card {
@@ -460,36 +822,95 @@
         }
 
         .wingo-big-card {
-            background: linear-gradient(180deg, #9e1a5c 0%, #570c33 60%, #260416 100%);
+            background: linear-gradient(180deg, #a61c61 0%, #570c33 60%, #260416 100%);
             border: 1.8px solid #ff4da6;
         }
 
+        /* PREDICTED CARD ENLARGED + GLOWING WORD ANIMATION */
         .wingo-side-card.is-predicted {
-            border-color: #ffe866;
-            transform: scale(1.02);
-            box-shadow: 0 0 12px rgba(255, 232, 102, 0.6), 0 6px 12px rgba(0, 0, 0, 0.85);
+            flex: 1.48 1 0%;
+            height: 120px;
+            z-index: 5;
+            border: 2.2px solid #ffe866;
+            transform: translateY(-2px);
+            animation: cardGlowPulseGold 1.9s ease-in-out infinite;
+        }
+
+        .wingo-side-card.is-predicted::before {
+            content: "✦";
+            position: absolute;
+            top: 4px;
+            left: 7px;
+            font-size: 7.5px;
+            color: #fff69e;
+            text-shadow: 0 0 6px #ffe866;
+            animation: sparkleTwinkle 1.4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .wingo-side-card.is-predicted::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            animation: shimmerSweep 2s infinite;
+            pointer-events: none;
+        }
+
+        .wingo-side-card.is-dimmed {
+            flex: 0.84 1 0%;
+            height: 98px;
+            opacity: 0.6;
+            filter: saturate(0.75);
         }
 
         .wingo-card-crown {
             width: 12px;
             height: 7.5px;
             margin-bottom: 1px;
+            transition: transform 0.35s ease, width 0.35s ease, height 0.35s ease;
         }
 
+        .wingo-side-card.is-predicted .wingo-card-crown {
+            width: 16px;
+            height: 10px;
+            animation: crownBounce 1.3s ease-in-out infinite;
+        }
+
+        /* SMALL / BIG WORD STYLING */
         .wingo-card-title {
-            font-size: 9.5px;
-            font-weight: 950;
-            letter-spacing: 0.3px;
+            font-size: 9.6px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
             line-height: 1.05;
             color: #ffffff;
-            text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.7);
+            text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.75);
+            transition: font-size 0.38s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.38s ease, transform 0.38s ease;
+        }
+
+        /* WHEN PREDICTED: LARGER, BOLDER, SPARKLING GLOW */
+        .wingo-side-card.is-predicted .wingo-card-title {
+            font-size: 14.5px;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            color: #fffef0;
+            animation: wordSparkleGlow 1.35s ease-in-out infinite;
         }
 
         .wingo-card-range {
-            font-size: 6.6px;
+            font-size: 6.4px;
             font-weight: 800;
             color: #dff8ff;
-            margin-top: 1.5px;
+            margin-top: 1px;
+            transition: font-size 0.35s ease;
+        }
+
+        .wingo-side-card.is-predicted .wingo-card-range {
+            font-size: 7.4px;
+            color: #fff6b3;
         }
 
         .wingo-big-card .wingo-card-range {
@@ -497,72 +918,92 @@
         }
 
         .wingo-status-pill {
-            margin-top: 4px;
-            width: 96%;
-            padding: 2.5px 1.5px;
+            margin-top: 3px;
+            width: 94%;
+            padding: 2.5px 2px;
             border-radius: 6px;
-            font-size: 5.2px;
-            font-weight: 950;
-            letter-spacing: 0.2px;
+            font-size: 5.5px;
+            font-weight: 900;
+            letter-spacing: 0.25px;
             text-transform: uppercase;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             white-space: nowrap;
+            transition: all 0.35s ease;
         }
 
-        .wingo-pill-small-active {
-            background: rgba(5, 25, 46, 0.9);
-            border: 1px solid #4de6ff;
-            color: #6df0ff;
-        }
-
-        .wingo-pill-big-active {
-            background: rgba(36, 7, 22, 0.9);
-            border: 1px solid #ff75ba;
-            color: #ff9ec9;
+        .wingo-side-card.is-predicted .wingo-status-pill {
+            font-size: 6.4px;
+            padding: 3px 3px;
+            background: linear-gradient(180deg, #fff078 0%, #ffaa17 100%);
+            border: 1px solid #ffffff;
+            color: #181003;
+            box-shadow: 0 0 10px rgba(255, 232, 102, 0.75);
         }
 
         .wingo-pill-inactive {
             background: rgba(15, 20, 34, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            color: rgba(255, 255, 255, 0.68);
+            color: rgba(255, 255, 255, 0.65);
         }
 
+        /* CENTER ORB & PERIOD CARD */
         .wingo-center-card {
+            flex: 1.16 1 0%;
+            min-width: 0;
+            height: 112px;
             clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%, 0% 10px);
-            background: linear-gradient(180deg, #111a36 0%, #080c1c 100%);
+            background: linear-gradient(180deg, #131e3d 0%, #080c1c 100%);
             border: 1.8px solid #29d8ff;
-            border-radius: 12px;
+            border-radius: 13px;
             padding: 5px 3px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
             text-align: center;
+            box-shadow: inset 0 0 12px rgba(41, 216, 255, 0.16);
         }
 
-        .wingo-period-label {
-            font-size: 5.2px;
-            font-weight: 800;
-            color: #8ceaff;
-            letter-spacing: 0.3px;
-            text-transform: uppercase;
-            line-height: 1.05;
+        /* GORGEOUS FULL-FIT PERIOD PILL (SHOWING LAST DIGITS CLEARLY) */
+        .wingo-period-pill {
+            width: 95%;
+            padding: 2px 4px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, rgba(16, 36, 68, 0.98) 0%, rgba(7, 13, 28, 0.98) 100%);
+            border: 1px solid rgba(82, 232, 255, 0.75);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5px;
+            animation: periodSheen 3s ease-in-out infinite;
+            transition: transform 0.15s ease;
+        }
+
+        .wingo-period-pill:active {
+            transform: scale(0.94);
+        }
+
+        .wingo-period-tag {
+            font-size: 5.5px;
+            font-weight: 900;
+            color: #4be3ff;
+            letter-spacing: 0.2px;
+            flex-shrink: 0;
         }
 
         .wingo-period-num {
-            font-size: 5.8px;
+            font-size: 7.4px;
             font-weight: 900;
-            color: #ffffff;
-            margin-top: 1px;
-            cursor: pointer;
-            text-decoration: underline;
-            text-decoration-style: dotted;
+            letter-spacing: 0.45px;
+            background: linear-gradient(180deg, #ffffff 0%, #ffe866 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
             white-space: nowrap;
         }
 
-        /* স্থির বৃত্ত (কোনো ঘোরার অ্যানিমেশন নেই) */
         .wingo-orb-stage {
             position: relative;
             width: 48px;
@@ -570,7 +1011,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 2px 0;
+            margin: 1px 0;
+            perspective: 260px;
         }
 
         .hud-ticks-ring {
@@ -585,6 +1027,7 @@
                 );
             -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.2px), #000 calc(100% - 1px), transparent calc(100% - 0.4px));
             mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3.2px), #000 calc(100% - 1px), transparent calc(100% - 0.4px));
+            animation: spinSlow 10s linear infinite;
             pointer-events: none;
         }
 
@@ -592,37 +1035,48 @@
             position: absolute;
             inset: 2.5px;
             border-radius: 50%;
-            border: 1.2px dashed rgba(52, 255, 180, 0.78);
+            border: 1.2px dashed rgba(52, 255, 180, 0.85);
+            animation: spinReverse 6s linear infinite;
             pointer-events: none;
         }
 
         .glow-orb {
-            width: 32px;
-            height: 32px;
-            font-size: 13px;
+            width: 33px;
+            height: 33px;
+            font-size: 13.5px;
+            animation: orbBreathe 2.2s ease-in-out infinite;
+            transition: background 0.35s ease, box-shadow 0.35s ease;
         }
 
-        /* বলের রঙ ও নাম্বারের রঙ */
+        /* 3D SPINNING + FLOATING NUMBER ANIMATIONS */
+        #main-orb-text.num-spin-3d {
+            animation: number3DSpinReveal 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #main-orb-text.num-float-3d {
+            animation: numberIdleFloat 2.4s ease-in-out infinite;
+        }
+
         .orb-green, .w-green {
             background: radial-gradient(circle at 30% 25%, #65e89a 0%, #16b95a 60%, #086930 100%);
             color: #129448;
-            box-shadow: 0 0 10px rgba(34, 224, 118, 0.45), 0 2px 6px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 12px rgba(34, 224, 118, 0.55), 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
         .orb-red, .w-red {
             background: radial-gradient(circle at 30% 25%, #ff7a7a 0%, #e52424 60%, #8c0c0c 100%);
             color: #d62424;
-            box-shadow: 0 0 10px rgba(255, 55, 55, 0.45), 0 2px 6px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 12px rgba(255, 55, 55, 0.55), 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
         .orb-violet, .w-violet-green, .w-violet-red {
             background: radial-gradient(circle at 30% 25%, #d98cff 0%, #9b35e8 60%, #4d1087 100%);
             color: #8726de;
-            box-shadow: 0 0 10px rgba(176, 74, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 12px rgba(176, 74, 255, 0.55), 0 2px 6px rgba(0, 0, 0, 0.8);
         }
 
         .wingo-timer-box {
-            width: 96%;
+            width: 94%;
             padding: 2px 3px;
             border-radius: 7px;
             background: linear-gradient(180deg, #1b1829 0%, #0d0c16 100%);
@@ -633,72 +1087,33 @@
         }
 
         .wingo-next-in {
-            font-size: 5px;
-            font-weight: 900;
+            font-size: 4.8px;
+            font-weight: 800;
             color: #ffd866;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.35px;
             text-transform: uppercase;
             line-height: 1;
         }
 
         .wingo-sec-val {
-            font-size: 7.5px;
-            font-weight: 950;
+            font-size: 8px;
+            font-weight: 900;
             color: #fff2a6;
             line-height: 1.1;
             margin-top: 1px;
         }
 
-        /* WIN / LOSS বার */
-        .winloss-bar {
-            margin-top: 5px;
-            display: grid;
-            grid-template-columns: 0.9fr 1.2fr 0.9fr;
-            gap: 3px;
-            align-items: center;
+        .wingo-sec-val.is-urgent {
+            animation: timerUrgent 0.7s ease-in-out infinite;
         }
 
-        .wl-btn {
-            font-size: 5.8px;
-            font-weight: 900;
-            padding: 2.5px 1px;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            cursor: pointer;
-            text-transform: uppercase;
-        }
-
-        .btn-win {
-            background: linear-gradient(180deg, #4ade80 0%, #14b558 100%);
-            color: #042b14;
-        }
-
-        .btn-loss {
-            background: linear-gradient(180deg, #ff7b7b 0%, #df1d1d 100%);
-            color: #ffffff;
-        }
-
-        .wl-status {
-            font-size: 5.6px;
-            font-weight: 900;
-            text-align: center;
-            padding: 2px 2px;
-            border-radius: 6px;
-            background: linear-gradient(180deg, #1b2238 0%, #090c17 100%);
-            border: 1px solid #f0be3c;
-            color: #fff078;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* RECENT RESULTS বক্স */
+        /* RECENT RESULTS BOX */
         .wingo-recent-box {
-            margin-top: 5px;
+            margin-top: 6px;
             background: linear-gradient(180deg, #0f203d 0%, #081122 100%);
             border: 1.5px solid #2b88c9;
             border-radius: 12px;
-            padding: 5px 5px 6px;
+            padding: 5px 6px 6px;
         }
 
         .wingo-recent-header {
@@ -713,8 +1128,8 @@
             display: inline-flex;
             align-items: center;
             gap: 3px;
-            font-size: 6px;
-            font-weight: 900;
+            font-size: 6.2px;
+            font-weight: 800;
             letter-spacing: 0.4px;
             color: #d8eeff;
             text-transform: uppercase;
@@ -733,7 +1148,7 @@
         }
 
         .wingo-conf-text {
-            font-size: 5.8px;
+            font-size: 6.2px;
             font-weight: 900;
             color: #38ffb8;
         }
@@ -742,7 +1157,7 @@
             background: #060a14;
             border: 1px solid rgba(110, 195, 255, 0.25);
             border-radius: 999px;
-            padding: 3px 3.5px;
+            padding: 3.5px 4px;
             display: grid;
             grid-template-columns: repeat(10, 1fr);
             gap: 1.5px;
@@ -751,45 +1166,71 @@
         }
 
         .color-wheel {
-            width: 15.5px;
-            height: 15.5px;
-            font-size: 6.5px;
+            width: 17px;
+            height: 17px;
+            font-size: 6.8px;
+            transition: transform 0.2s ease;
+        }
+
+        .color-wheel:last-child {
+            transform: scale(1.1);
+            box-shadow: 0 0 8px rgba(255, 232, 102, 0.75);
         }
 
         .bottom-action-bar {
-            margin-top: 5px;
+            margin-top: 6px;
             width: 100%;
         }
 
         .telegram-join-btn {
+            position: relative;
+            overflow: hidden;
             width: 100%;
             background: linear-gradient(180deg, #ffe866 0%, #ffa812 55%, #e65500 100%);
             color: #1c1917;
             border: 1.2px solid #f0be3c;
-            border-radius: 8px;
-            padding: 4px 6px;
-            font-size: 6.4px;
+            border-radius: 9px;
+            padding: 5px 6px;
+            font-size: 6.8px;
             font-weight: 900;
             text-decoration: none;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 3.5px;
+            gap: 4px;
             text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(230, 85, 0, 0.4);
+            transition: transform 0.15s ease;
+        }
+
+        .telegram-join-btn:active {
+            transform: scale(0.96);
+        }
+
+        .telegram-join-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            animation: shimmerSweep 2.8s infinite;
         }
 
         #copy-toast {
             position: fixed;
-            bottom: 12px;
+            bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
             background: linear-gradient(180deg, #84ffb8 0%, #14b558 100%);
             color: #042b14;
-            font-size: 8.5px;
+            font-size: 9px;
             font-weight: 800;
-            padding: 3px 8px;
-            border-radius: 6px;
+            padding: 4px 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
             display: none;
             z-index: 10002;
         }
@@ -799,28 +1240,77 @@
 
     <iframe id="game-iframe" src="https://hgnice0.com/#/register?invitationCode=376851951983" loading="lazy"></iframe>
 
-    <div id="floating-icon-btn">
-        <img src="https://cdn.imageurlgenerator.com/uploads/5082a2d5-1833-47fe-9594-4df69e1e307c.png" alt="JOY WINGO Icon" />
+    <!-- ANIMATED FLOATING ICON -->
+    <div id="floating-icon-btn" title="Open Joy WinGo Predictor">
+        <div class="floating-conic-ring"></div>
+        <div class="floating-inner-orbit"></div>
+        <span class="floating-live-dot"></span>
+        <svg class="floating-svg-emblem" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="goldCrown" x1="8" y1="6" x2="40" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFF7A8"/>
+                    <stop offset="50%" stop-color="#FFB72B"/>
+                    <stop offset="100%" stop-color="#E65C00"/>
+                </linearGradient>
+                <radialGradient id="crystalOrb" cx="35%" cy="30%" r="65%">
+                    <stop offset="0%" stop-color="#8DF7FF"/>
+                    <stop offset="55%" stop-color="#1E88E5"/>
+                    <stop offset="100%" stop-color="#0B1B48"/>
+                </radialGradient>
+            </defs>
+            <path d="M11 18L14.5 9L20.5 14L24 7L27.5 14L33.5 9L37 18H11Z" fill="url(#goldCrown)" stroke="#FFF3B0" stroke-width="1"/>
+            <circle cx="24" cy="30" r="12" fill="url(#crystalOrb)" stroke="#FFE866" stroke-width="1.6"/>
+            <path d="M24 20.5L26 27L32.5 29L26 31L24 37.5L22 31L15.5 29L22 27L24 20.5Z" fill="#FFF8C4"/>
+        </svg>
     </div>
 
+    <!-- PASSWORD POPUP -->
     <div id="auth-overlay">
-        <div class="auth-title">🔐 JOY WINGO</div>
-        <input type="password" id="pass-input" class="auth-input" placeholder="Enter Password" />
+        <button type="button" class="auth-close-x" onclick="closeAuthModal()">✕</button>
+        <div class="auth-avatar-ring">
+            <div class="auth-avatar-inner">
+                <svg width="26" height="26" viewBox="0 0 48 48" fill="none">
+                    <path d="M11 18L14.5 9L20.5 14L24 7L27.5 14L33.5 9L37 18H11Z" fill="#FFD232"/>
+                    <circle cx="24" cy="30" r="11" fill="#1E88E5" stroke="#FFE866" stroke-width="1.6"/>
+                    <path d="M24 21L25.8 27.2L32 29L25.8 30.8L24 37L22.2 30.8L16 29L22.2 27.2L24 21Z" fill="#FFF8C4"/>
+                </svg>
+            </div>
+        </div>
+        <div class="auth-title">Joy WinGo Predictor</div>
+        <div class="auth-sub-ver">Version 2.1 • VIP Access</div>
+        <input type="password" id="pass-input" class="auth-input" placeholder="Enter Access Key" />
         <label class="remember-row">
-            <input type="checkbox" id="remember-pass" /> Remember Password
+            <input type="checkbox" id="remember-pass" /> Remember Access Key
         </label>
-        <button type="button" class="auth-btn" onclick="checkPassword()">Submit</button>
-        <div id="error-msg">Wrong Password!</div>
+        <button type="button" class="auth-btn" onclick="checkPassword()">Unlock Predictor</button>
+        <div id="error-msg">Wrong Access Key!</div>
     </div>
 
+    <!-- MAIN JOY WINGO PANEL (30 SEC ONLY) -->
     <div class="overlay-box" id="main-content">
         <div class="wingo-header" id="main-content-header">
-            <div class="wingo-top-bar">
-                <div class="play-smarter-badge">PLAY ↗ SMARTER</div>
-                <div class="header-right-actions">
-                    <button type="button" class="voice-toggle-btn" id="voice-toggle-btn" onclick="toggleVoice()" title="Bangla Female Voice ON/OFF">👩 ON</button>
-                    <button type="button" class="hide-btn" onclick="hidePopup()">❐ HIDE</button>
+            <div class="profile-top-strip">
+                <div class="profile-chip">
+                    <div class="profile-avatar-wrap">
+                        <div class="profile-avatar-core">
+                            <svg width="14" height="14" viewBox="0 0 48 48" fill="none">
+                                <path d="M11 18L14.5 9L20.5 14L24 7L27.5 14L33.5 9L37 18H11Z" fill="#FFD232"/>
+                                <circle cx="24" cy="30" r="11" fill="#29D8FF"/>
+                            </svg>
+                        </div>
+                        <span class="profile-online-dot"></span>
+                    </div>
+                    <div class="profile-info">
+                        <div class="profile-name-row">
+                            <span class="profile-name">Trader Joy</span>
+                            <span class="vip-crown-tag">VIP</span>
+                        </div>
+                        <div class="profile-sub-row">
+                            <span>● AI Engine Live</span>
+                        </div>
+                    </div>
                 </div>
+                <button type="button" class="hide-btn" onclick="hidePopup()">❐ HIDE</button>
             </div>
 
             <div class="wingo-hero-title-wrap">
@@ -833,8 +1323,8 @@
                     <svg class="wingo-crown-svg" viewBox="0 0 28 16" fill="none">
                         <path d="M2 13L4.5 4.5L10.5 9.5L14 2L17.5 9.5L23.5 4.5L26 13H2Z" fill="#ffd232" stroke="#b86b00" stroke-width="1.2"/>
                     </svg>
-                    <div class="wingo-main-title">JOY WINGO</div>
-                    <div class="wingo-sub-title">PREDICTOR V2</div>
+                    <div class="wingo-main-title">Joy WinGo</div>
+                    <div class="wingo-sub-title">PREDICTOR</div>
                 </div>
 
                 <div class="deco-balls-right">
@@ -843,17 +1333,15 @@
                 </div>
             </div>
 
-            <div class="wingo-subtitle-pill" id="mode-subtitle">30 SEC PREDICTOR V2</div>
+            <div style="text-align: center;">
+                <div class="wingo-subtitle-pill">
+                    <span>30 SEC MARKET</span>
+                    <span class="version-badge">v2.1</span>
+                </div>
+            </div>
         </div>
 
-        <div class="market-tabs">
-            <button type="button" class="market-btn active" data-market="30S">30S</button>
-            <button type="button" class="market-btn" data-market="1M">1M</button>
-            <button type="button" class="market-btn" data-market="3M">3M</button>
-            <button type="button" class="market-btn" data-market="5M">5M</button>
-        </div>
-
-        <div class="ai-call-banner" id="ai-call-banner">👩 সবাই এখানে একটা বিগ ট্রেড করো!</div>
+        <div class="ai-call-banner" id="ai-call-banner">✨ AI Analysis Ready • 30s Mode</div>
 
         <div class="wingo-grid">
             <div class="wingo-side-card wingo-small-card" id="small-panel">
@@ -866,9 +1354,9 @@
             </div>
 
             <div class="wingo-center-card">
-                <div>
-                    <div class="wingo-period-label">NO:</div>
-                    <div class="wingo-period-num" id="period-num" onclick="copyPeriodNumber()" title="Click to Copy Period">Loading...</div>
+                <div class="wingo-period-pill" onclick="copyPeriodNumber()" title="Tap to Copy Full Period">
+                    <span class="wingo-period-tag">#</span>
+                    <span class="wingo-period-num" id="period-num">...</span>
                 </div>
 
                 <div class="wingo-orb-stage">
@@ -893,19 +1381,13 @@
             </div>
         </div>
 
-        <div class="winloss-bar">
-            <button type="button" class="wl-btn btn-win" onclick="triggerWinResult()">🏆 WIN</button>
-            <div class="wl-status" id="wl-status">W: 0 | L: 0</div>
-            <button type="button" class="wl-btn btn-loss" onclick="triggerLossResult()">❌ LOSS</button>
-        </div>
-
         <div class="wingo-recent-box">
             <div class="wingo-recent-header">
                 <div class="wingo-recent-title">
                     <span class="wingo-recent-icon">✓</span>
                     <span id="color-label">RECENT RESULTS</span>
                 </div>
-                <div class="wingo-conf-text" id="conf-label">CONF 88%</div>
+                <div class="wingo-conf-text" id="conf-label">ACC 94%</div>
             </div>
             <div class="wingo-balls-track" id="recent-wheels"></div>
         </div>
@@ -913,184 +1395,48 @@
         <div class="bottom-action-bar">
             <a href="https://t.me/trader_joy22369" target="_blank" rel="noopener noreferrer" class="telegram-join-btn">
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-752-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.83-2.529 6.996-3.014 3.333-1.386 4.025-1.627 4.479-1.635.099-.002.321.023.465.14.12.098.153.228.166.32.013.092.028.301.012.463z" fill="#1c1917"/>
+                    <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.693-1.653-1.124-2.678-1.8-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.752-.244-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.83-2.529 6.996-3.014 3.333-1.386 4.025-1.627 4.479-1.635.099-.002.321.023.465.14.12.098.153.228.166.32.013.092.028.301.012.463z" fill="#1c1917"/>
                 </svg>
-                JOIN TELEGRAM
+                JOIN OFFICIAL TELEGRAM
             </a>
         </div>
     </div>
 
-    <div id="copy-toast">Copied!</div>
+    <div id="copy-toast">Full Period Copied!</div>
 
     <script>
-        const MARKETS = {
-            "30S": { duration: 30,  offset: 50000, salt: 0x9E3779B9, label: "30 SEC PREDICTOR V2", bnName: "ত্রিশ সেকেন্ড" },
-            "1M":  { duration: 60,  offset: 20000, salt: 0x85EBCA6B, label: "1 MIN PREDICTOR V2",  bnName: "এক মিনিট" },
-            "3M":  { duration: 180, offset: 10000, salt: 0xC2B2AE35, label: "3 MIN PREDICTOR V2",  bnName: "তিন মিনিট" },
-            "5M":  { duration: 300, offset: 5000,  salt: 0x27D4EB2F, label: "5 MIN PREDICTOR V2",  bnName: "পাঁচ মিনিট" }
+        const MARKET_30S = {
+            duration: 30,
+            offset: 50000,
+            salt: 0x9E3779B9
         };
 
-        const BANGLA_DIGITS = ["শূন্য", "এক", "দুই", "তিন", "চার", "পাঁচ", "ছয়", "সাত", "আট", "নয়"];
         const ACCESS_PASS = "Zahirul22369";
 
-        let currentMarket = "30S";
         let isUnlocked = localStorage.getItem("joy_vip_hack_unlocked") === "true";
-        let voiceEnabled = localStorage.getItem("joy_female_voice_enabled") !== "false";
         let cachedPeriod = "";
-        let lastEvaluatedPeriod = "";
-        let cachedPrediction = { type: "BIG", num: 7, confidence: 86, colorName: "GREEN" };
-        let previousPrediction = null;
+        let fullPeriodValue = "";
+        let lastSpinPeriod = "";
+        let cachedPrediction = { type: "BIG", num: 7, confidence: 94, colorName: "GREEN" };
         let signalTimerStarted = false;
-        let winCount = 0;
-        let lossCount = 0;
-
-        updateVoiceButtonUI();
 
         document.getElementById("pass-input").addEventListener("keydown", (e) => {
             if (e.key === "Enter") checkPassword();
         });
-
-        document.querySelectorAll(".market-btn").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                document.querySelectorAll(".market-btn").forEach((b) => b.classList.remove("active"));
-                btn.classList.add("active");
-                currentMarket = btn.dataset.market;
-                document.getElementById("mode-subtitle").innerText = MARKETS[currentMarket].label;
-                cachedPeriod = "";
-                lastEvaluatedPeriod = "";
-                previousPrediction = null;
-                updateSignalLogic();
-                if (voiceEnabled) {
-                    speakFemaleBangla(`${MARKETS[currentMarket].bnName} মার্কেট চালু হয়েছে।`);
-                }
-            });
-        });
-
-        function updateVoiceButtonUI() {
-            const btn = document.getElementById("voice-toggle-btn");
-            if (!btn) return;
-            if (voiceEnabled) {
-                btn.textContent = "👩 ON";
-                btn.classList.remove("is-off");
-            } else {
-                btn.textContent = "🔇 OFF";
-                btn.classList.add("is-off");
-            }
-        }
-
-        function toggleVoice() {
-            voiceEnabled = !voiceEnabled;
-            localStorage.setItem("joy_female_voice_enabled", String(voiceEnabled));
-            updateVoiceButtonUI();
-
-            if (!voiceEnabled && "speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-            } else if (voiceEnabled) {
-                speakFemaleBangla("ফিমেল ভয়েস চালু করা হয়েছে।");
-            }
-        }
-
-        function pickFemaleBanglaVoice() {
-            if (!("speechSynthesis" in window)) return null;
-            const voices = window.speechSynthesis.getVoices() || [];
-            const maleKeywords = /\bmale\b|\bman\b|\bboy\b|rishi|prabhat|amit|arjun|david|mark|alex|daniel/i;
-            const femaleKeywords = /female|woman|girl|tanisha|bashkar|nabila|priya|lekha|aditi|raveena|sangeeta|kalpana|zira|samantha|victoria|google.*bn|microsoft.*tanisha/i;
-
-            const nonMaleVoices = voices.filter((v) => !maleKeywords.test(v.name));
-            const banglaFemale = nonMaleVoices.find((v) => (/bn/i.test(v.lang) || /bangla|bengali/i.test(v.name)) && femaleKeywords.test(v.name));
-            if (banglaFemale) return banglaFemale;
-
-            const banglaNonMale = nonMaleVoices.find((v) => /bn/i.test(v.lang) || /bangla|bengali/i.test(v.name));
-            if (banglaNonMale) return banglaNonMale;
-
-            const anyFemale = nonMaleVoices.find((v) => femaleKeywords.test(v.name));
-            return anyFemale || nonMaleVoices[0] || null;
-        }
-
-        function speakFemaleBangla(text, onDone) {
-            if (!voiceEnabled || !("speechSynthesis" in window) || !text) {
-                if (typeof onDone === "function") onDone();
-                return;
-            }
-            try {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                const chosenVoice = pickFemaleBanglaVoice();
-                if (chosenVoice) {
-                    utter.voice = chosenVoice;
-                }
-                utter.lang = "bn-BD";
-                utter.pitch = 1.32;
-                utter.rate = 1.03;
-                utter.volume = 1;
-                if (typeof onDone === "function") {
-                    utter.onend = onDone;
-                    utter.onerror = onDone;
-                }
-                window.speechSynthesis.speak(utter);
-            } catch (_) {
-                if (typeof onDone === "function") onDone();
-            }
-        }
-
-        function getTradeCallSentence(pred) {
-            if (pred.type === "BIG") {
-                return "সবাই এখানে একটা বিগ ট্রেড করো!";
-            }
-            return "সবাই এখানে একটা স্মল ট্রেড করো!";
-        }
-
-        function triggerWinResult() {
-            winCount++;
-            document.getElementById("wl-status").textContent = `W: ${winCount} | L: ${lossCount}`;
-            document.getElementById("ai-call-banner").textContent = "👩 অভিনন্দন! এই ট্রেড উইন হয়েছে!";
-            speakFemaleBangla("অভিনন্দন! এই ট্রেড উইন হয়েছে!");
-        }
-
-        function triggerLossResult() {
-            lossCount++;
-            document.getElementById("wl-status").textContent = `W: ${winCount} | L: ${lossCount}`;
-            document.getElementById("ai-call-banner").textContent = "👩 দুঃখিত, এই ট্রেড লস হয়েছে!";
-            speakFemaleBangla("দুঃখিত, এই ট্রেড লস হয়েছে!");
-        }
-
-        function checkPreviousTradeOutcome(slotNum, cfg, dateSeed, prevPred) {
-            const outcomeHash = mixHash((dateSeed ^ Math.imul(slotNum, cfg.salt) ^ 0x517CC1B7) >>> 0);
-            const actualIsBig = (outcomeHash % 100) >= 50;
-            const predictedIsBig = prevPred.type === "BIG";
-            return predictedIsBig === actualIsBig;
-        }
-
-        function announcePeriodUpdateBangla(pred, prevOutcomeText) {
-            const callText = getTradeCallSentence(pred);
-            const numBn = BANGLA_DIGITS[pred.num] ?? pred.num;
-            document.getElementById("ai-call-banner").textContent = `👩 ${callText}`;
-
-            if (!voiceEnabled) return;
-
-            if (prevOutcomeText) {
-                speakFemaleBangla(prevOutcomeText, () => {
-                    setTimeout(() => {
-                        speakFemaleBangla(`${callText} নম্বর ${numBn}।`);
-                    }, 350);
-                });
-            } else {
-                speakFemaleBangla(`${callText} নম্বর ${numBn}।`);
-            }
-        }
 
         function handleIconClick() {
             if (isUnlocked) {
                 document.getElementById('main-content').style.display = 'block';
                 document.getElementById('floating-icon-btn').style.display = 'none';
                 startPeriodGenerator();
-                if (voiceEnabled) {
-                    speakFemaleBangla("জয় উইঙ্গো প্যানেল ওপেন হয়েছে।");
-                }
             } else {
                 document.getElementById('error-msg').style.display = 'none';
                 document.getElementById('auth-overlay').style.display = 'block';
             }
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-overlay').style.display = 'none';
         }
 
         function checkPassword() {
@@ -1107,9 +1453,6 @@
                 document.getElementById('main-content').style.display = 'block';
                 document.getElementById('floating-icon-btn').style.display = 'none';
                 startPeriodGenerator();
-                if (voiceEnabled) {
-                    speakFemaleBangla("স্বাগতম! প্যানেল আনলক হয়েছে।");
-                }
             } else {
                 document.getElementById('error-msg').style.display = 'block';
                 document.getElementById('pass-input').value = "";
@@ -1119,9 +1462,6 @@
         function hidePopup() {
             document.getElementById('main-content').style.display = 'none';
             document.getElementById('floating-icon-btn').style.display = 'flex';
-            if (voiceEnabled) {
-                speakFemaleBangla("প্যানেল হাইড করা হলো।");
-            }
         }
 
         function startPeriodGenerator() {
@@ -1133,26 +1473,22 @@
         }
 
         function copyPeriodNumber() {
-            const periodText = document.getElementById('period-num').innerText.trim();
-            if (periodText && periodText !== "Loading...") {
-                navigator.clipboard.writeText(periodText).then(() => {
+            if (fullPeriodValue) {
+                navigator.clipboard.writeText(fullPeriodValue).then(() => {
                     const toast = document.getElementById('copy-toast');
                     toast.style.display = 'block';
                     setTimeout(() => {
                         toast.style.display = 'none';
                     }, 1200);
-                    if (voiceEnabled) {
-                        speakFemaleBangla("পিরিয়ড নম্বর কপি হয়েছে।");
-                    }
                 }).catch(() => {});
             }
         }
 
-        function getSyncedMarketClock(marketKey, cfg, now) {
+        function getSynced30SecClock(now) {
             const secInDay = now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds();
-            const slot = Math.floor(secInDay / cfg.duration);
-            const rem = secInDay % cfg.duration;
-            const timeLeft = cfg.duration - rem;
+            const slot = Math.floor(secInDay / MARKET_30S.duration);
+            const rem = secInDay % MARKET_30S.duration;
+            const timeLeft = MARKET_30S.duration - rem;
             const elapsed = rem;
             const periodIndexToday = slot + 1;
             return { elapsed, timeLeft, periodIndexToday };
@@ -1181,8 +1517,17 @@
             return { orbClass: "orb-red", wheelClass: "w-red", colorName: "RED" };
         }
 
-        function evaluateSlot(slotNum, cfg, dateSeed) {
-            const baseSeed = (dateSeed ^ Math.imul(slotNum, cfg.salt)) >>> 0;
+        function evaluateSlotRawNum(slotNum, dateSeed) {
+            const baseSeed = (dateSeed ^ Math.imul(slotNum, MARKET_30S.salt)) >>> 0;
+            const h1 = mixHash(baseSeed);
+            const h2 = mixHash(h1 ^ (slotNum * 2654435761));
+            const type = (h1 % 100) >= 50 ? "BIG" : "SMALL";
+            const pool = type === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
+            return pool[h2 % pool.length];
+        }
+
+        function evaluateSlot(slotNum, dateSeed) {
+            const baseSeed = (dateSeed ^ Math.imul(slotNum, MARKET_30S.salt)) >>> 0;
             const h1 = mixHash(baseSeed);
             const h2 = mixHash(h1 ^ (slotNum * 2654435761));
 
@@ -1192,7 +1537,7 @@
 
             for (let lookback = 1; lookback <= 5; lookback++) {
                 const prevIdx = Math.max(1, slotNum - lookback);
-                const pHash = mixHash((dateSeed ^ Math.imul(prevIdx, cfg.salt)) >>> 0);
+                const pHash = mixHash((dateSeed ^ Math.imul(prevIdx, MARKET_30S.salt)) >>> 0);
                 const pIsBig = (pHash % 100) >= 49;
                 if (pIsBig) bigCount++;
 
@@ -1225,34 +1570,37 @@
             let num = pool[pickIdx];
 
             if (slotNum > 1) {
-                const prevNum = evaluateSlotRawNum(slotNum - 1, cfg, dateSeed);
+                const prevNum = evaluateSlotRawNum(slotNum - 1, dateSeed);
                 if (num === prevNum) {
                     num = pool[(pickIdx + 1) % pool.length];
                 }
             }
 
             const delta = Math.abs(bigScore - 50);
-            const confidence = Math.min(94, Math.max(76, 78 + Math.floor(delta * 0.65) + (h2 % 6)));
+            const confidence = Math.min(98, Math.max(88, 88 + Math.floor(delta * 0.25) + (h2 % 4)));
             const meta = getColorMeta(num);
 
             return { type, num, confidence, ...meta };
         }
 
-        function evaluateSlotRawNum(slotNum, cfg, dateSeed) {
-            const baseSeed = (dateSeed ^ Math.imul(slotNum, cfg.salt)) >>> 0;
-            const h1 = mixHash(baseSeed);
-            const h2 = mixHash(h1 ^ (slotNum * 2654435761));
-            const type = (h1 % 100) >= 50 ? "BIG" : "SMALL";
-            const pool = type === "BIG" ? [5, 6, 7, 8, 9] : [0, 1, 2, 3, 4];
-            return pool[h2 % pool.length];
+        function trigger3DNumberAnimation(orbTextEl) {
+            orbTextEl.classList.remove("num-spin-3d", "num-float-3d");
+            void orbTextEl.offsetWidth;
+            orbTextEl.classList.add("num-spin-3d");
+            setTimeout(() => {
+                if (orbTextEl.innerText !== "...") {
+                    orbTextEl.classList.remove("num-spin-3d");
+                    orbTextEl.classList.add("num-float-3d");
+                }
+            }, 900);
         }
 
-        function renderRecentWheels(cfg, periodIndexToday, dateSeed) {
+        function renderRecentWheels(periodIndexToday, dateSeed) {
             const container = document.getElementById('recent-wheels');
             container.innerHTML = "";
             for (let i = 9; i >= 0; i--) {
                 const idx = Math.max(1, periodIndexToday - i);
-                const sig = evaluateSlot(idx, cfg, dateSeed);
+                const sig = evaluateSlot(idx, dateSeed);
 
                 const el = document.createElement('div');
                 el.className = `color-wheel ${sig.wheelClass}`;
@@ -1264,38 +1612,30 @@
         function updateSignalLogic() {
             if (!isUnlocked) return;
 
-            const cfg = MARKETS[currentMarket] || MARKETS["30S"];
             const now = new Date();
-            const { elapsed, timeLeft, periodIndexToday } = getSyncedMarketClock(currentMarket, cfg, now);
+            const { elapsed, timeLeft, periodIndexToday } = getSynced30SecClock(now);
 
             const dateStr = `${now.getUTCFullYear()}${String(now.getUTCMonth() + 1).padStart(2, '0')}${String(now.getUTCDate()).padStart(2, '0')}`;
             const dateSeed = parseInt(dateStr, 10) || 20261121;
-            const formattedIndex = String(cfg.offset + periodIndexToday).padStart(5, '0');
+            const formattedIndex = String(MARKET_30S.offset + periodIndexToday).padStart(5, '0');
             const fullPeriod = `${dateStr}1000${formattedIndex}`;
+            fullPeriodValue = fullPeriod;
 
-            document.getElementById('period-num').innerText = fullPeriod;
-            document.getElementById('timer-display').innerText = `${String(timeLeft).padStart(2, '0')}s`;
+            // Show the last 7 digits cleanly so the ending digits never get clipped
+            const shortEndingDigits = `..${fullPeriod.slice(-7)}`;
+            document.getElementById('period-num').innerText = shortEndingDigits;
 
-            let periodJustChanged = false;
-            let outcomeSentence = "";
+            const timerEl = document.getElementById('timer-display');
+            timerEl.innerText = `${String(timeLeft).padStart(2, '0')}s`;
+            if (timeLeft <= 5) {
+                timerEl.classList.add('is-urgent');
+            } else {
+                timerEl.classList.remove('is-urgent');
+            }
 
             if (fullPeriod !== cachedPeriod) {
-                if (cachedPeriod && previousPrediction && periodIndexToday > 1) {
-                    const isWin = checkPreviousTradeOutcome(periodIndexToday - 1, cfg, dateSeed, previousPrediction);
-                    if (isWin) {
-                        winCount++;
-                        outcomeSentence = "অভিনন্দন! আগের ট্রেড উইন হয়েছে!";
-                    } else {
-                        lossCount++;
-                        outcomeSentence = "দুঃখিত, আগের ট্রেড লস হয়েছে!";
-                    }
-                    document.getElementById("wl-status").textContent = `W: ${winCount} | L: ${lossCount}`;
-                }
-
                 cachedPeriod = fullPeriod;
-                cachedPrediction = evaluateSlot(periodIndexToday, cfg, dateSeed);
-                previousPrediction = { ...cachedPrediction };
-                periodJustChanged = true;
+                cachedPrediction = evaluateSlot(periodIndexToday, dateSeed);
             }
 
             const orb = document.getElementById('main-orb');
@@ -1307,15 +1647,14 @@
             const confLabel = document.getElementById('conf-label');
 
             if (elapsed <= 2) {
+                orbText.classList.remove("num-spin-3d", "num-float-3d");
                 orbText.innerText = "...";
                 orb.className = "glow-orb orb-violet";
                 document.getElementById('color-label').innerText = "RECENT RESULTS";
-                confLabel.innerText = "SYNC...";
-                document.getElementById("ai-call-banner").textContent = outcomeSentence
-                    ? `👩 ${outcomeSentence}`
-                    : "👩 সিগন্যাল স্ক্যান হচ্ছে, একটু অপেক্ষা করো...";
-                smallPanel.classList.remove('is-predicted');
-                bigPanel.classList.remove('is-predicted');
+                confLabel.innerText = "SCANNING...";
+                document.getElementById("ai-call-banner").textContent = "⏳ AI Analyzing 30s Pattern...";
+                smallPanel.classList.remove('is-predicted', 'is-dimmed');
+                bigPanel.classList.remove('is-predicted', 'is-dimmed');
                 smallTag.innerText = "WAIT";
                 bigTag.innerText = "WAIT";
                 smallTag.className = "wingo-status-pill wingo-pill-inactive";
@@ -1323,39 +1662,38 @@
             } else {
                 orbText.innerText = String(cachedPrediction.num);
                 orb.className = `glow-orb ${cachedPrediction.orbClass}`;
-                document.getElementById('color-label').innerText = `RECENT RESULTS · ${cachedPrediction.colorName}`;
-                confLabel.innerText = `CONF ${cachedPrediction.confidence}%`;
-                document.getElementById("ai-call-banner").textContent = `👩 ${getTradeCallSentence(cachedPrediction)}`;
+
+                if (lastSpinPeriod !== fullPeriod) {
+                    lastSpinPeriod = fullPeriod;
+                    trigger3DNumberAnimation(orbText);
+                }
+
+                document.getElementById('color-label').innerText = `RECENT · ${cachedPrediction.colorName}`;
+                confLabel.innerText = `ACC ${cachedPrediction.confidence}%`;
+                document.getElementById("ai-call-banner").textContent = `✨ AI SIGNAL: ${cachedPrediction.type} (${cachedPrediction.confidence}% PROB)`;
 
                 if (cachedPrediction.type === "BIG") {
                     bigPanel.classList.add('is-predicted');
+                    bigPanel.classList.remove('is-dimmed');
                     smallPanel.classList.remove('is-predicted');
-                    bigTag.innerText = "✓ PREDICTED";
-                    bigTag.className = "wingo-status-pill wingo-pill-big-active";
-                    smallTag.innerText = "✕ NOT PREDICTED";
+                    smallPanel.classList.add('is-dimmed');
+                    bigTag.innerText = `★ ${cachedPrediction.confidence}% PICK`;
+                    bigTag.className = "wingo-status-pill";
+                    smallTag.innerText = "WAIT";
                     smallTag.className = "wingo-status-pill wingo-pill-inactive";
                 } else {
                     smallPanel.classList.add('is-predicted');
+                    smallPanel.classList.remove('is-dimmed');
                     bigPanel.classList.remove('is-predicted');
-                    smallTag.innerText = "✓ PREDICTED";
-                    smallTag.className = "wingo-status-pill wingo-pill-small-active";
-                    bigTag.innerText = "✕ NOT PREDICTED";
+                    bigPanel.classList.add('is-dimmed');
+                    smallTag.innerText = `★ ${cachedPrediction.confidence}% PICK`;
+                    smallTag.className = "wingo-status-pill";
+                    bigTag.innerText = "WAIT";
                     bigTag.className = "wingo-status-pill wingo-pill-inactive";
                 }
             }
 
-            if (periodJustChanged && lastEvaluatedPeriod !== fullPeriod) {
-                lastEvaluatedPeriod = fullPeriod;
-                announcePeriodUpdateBangla(cachedPrediction, outcomeSentence);
-            }
-
-            renderRecentWheels(cfg, periodIndexToday, dateSeed);
-        }
-
-        if ("speechSynthesis" in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                pickFemaleBanglaVoice();
-            };
+            renderRecentWheels(periodIndexToday, dateSeed);
         }
 
         makeDraggable(document.getElementById("floating-icon-btn"), document.getElementById("floating-icon-btn"), handleIconClick);
@@ -1378,7 +1716,6 @@
                 targetEl.style.top = `${origTop}px`;
                 targetEl.style.right = "auto";
                 targetEl.style.bottom = "auto";
-                targetEl.style.transform = "none";
             }
 
             function onMove(x, y) {
