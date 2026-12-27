@@ -188,11 +188,15 @@
             pointer-events: none;
         }
 
-        .floating-svg-emblem {
-            width: 34px;
-            height: 34px;
+        .floating-icon-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
             z-index: 2;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.9));
+            border: 1.5px solid rgba(255, 232, 102, 0.85);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
             pointer-events: none;
         }
 
@@ -885,23 +889,7 @@
         <div class="floating-conic-ring"></div>
         <div class="floating-inner-orbit"></div>
         <span class="floating-live-dot"></span>
-        <svg class="floating-svg-emblem" viewBox="0 0 48 48" fill="none">
-            <defs>
-                <linearGradient id="goldCrown3" x1="8" y1="6" x2="40" y2="22" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#FFF7A8"/>
-                    <stop offset="50%" stop-color="#FFB72B"/>
-                    <stop offset="100%" stop-color="#E65C00"/>
-                </linearGradient>
-                <radialGradient id="crystalOrb3" cx="35%" cy="30%" r="65%">
-                    <stop offset="0%" stop-color="#8DF7FF"/>
-                    <stop offset="55%" stop-color="#1E88E5"/>
-                    <stop offset="100%" stop-color="#0B1B48"/>
-                </radialGradient>
-            </defs>
-            <path d="M11 18L14.5 9L20.5 14L24 7L27.5 14L33.5 9L37 18H11Z" fill="url(#goldCrown3)" stroke="#FFF3B0" stroke-width="1"/>
-            <circle cx="24" cy="30" r="12" fill="url(#crystalOrb3)" stroke="#FFE866" stroke-width="1.6"/>
-            <path d="M24 20.5L26 27L32.5 29L26 31L24 37.5L22 31L15.5 29L22 27L24 20.5Z" fill="#FFF8C4"/>
-        </svg>
+        <img class="floating-icon-img" src="https://cdn.imageurlgenerator.com/uploads/77b3955a-2c83-4118-943a-652b5a0c8b7b.png" alt="Joy WinGo Floating Icon" />
     </div>
 
     <div id="auth-overlay">
